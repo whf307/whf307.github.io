@@ -4,26 +4,44 @@ layout: default
 
 <style>
 
-.index-content {
-	margin-top: 30%;
-	margin-bottom: 30%;
-	font-size: 18px;
+/* 全屏晚霞背景：fixed 伪元素铺满视口，移动端兼容性好 */
+body::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: -1;
+	background: url(/img/晚霞.jpg) center / cover no-repeat;
 }
 
-img{
-    width: 50%;
-    height: 50%;
+/* 撑满一屏，页脚沉底 */
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 }
-/*
-不要背景图片了，不好看
-body{
-background-image:url(/img/bg.jpg);
+foot {
+	margin-top: auto;
 }
-*/
+
+/* 背景图上的文字改白色加阴影，保证可读性 */
+.link {
+	color: #fff;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+.link:hover {
+	background-color: rgba(255, 255, 255, .25);
+}
+.site-footer {
+	color: #fff;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+	border-top: 1px solid rgba(255, 255, 255, .35);
+}
+.site-footer .link {
+	color: #fff;
+}
 
 </style>
-<center>
-	<br>
-	<img src="/img/晚霞.jpg" />
-	<br>
-</center>
