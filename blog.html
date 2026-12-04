@@ -5,17 +5,119 @@ subtitle:
 permalink: /blog/
 ---
 
-{% for category in site.categories %}
-{% capture cat %}{{ category | first }}{% endcapture %}
+<style>
 
-<h2>{{ cat | capitalize }}</h2>
-	<ul>
-	{% for post in site.categories[cat] %}
-	  <li>
-	  <p><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-	     <span class="date"> - {{ post.date | date_to_long_string }}</span></p>
-	  </li>
-	{% endfor %}
-	</ul>
+.blog-layout {
+	display: flex;
+	gap: 36px;
+	align-items: flex-start;
+}
+.blog-side {
+	flex: 0 0 132px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	position: sticky;
+	top: 20px;
+}
+.cat-btn {
+	padding: 9px 14px;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	background: #fff;
+	color: #111;
+	font-size: 15px;
+	text-align: left;
+	cursor: pointer;
+	transition: all .2s;
+}
+.cat-btn:hover {
+	border-color: #25b3bc;
+	color: #25b3bc;
+}
+.cat-btn.active {
+	background: #25b3bc;
+	border-color: #25b3bc;
+	color: #fff;
+}
+.cat-btn .count {
+	opacity: .6;
+	font-size: 12px;
+	margin-left: 4px;
+}
+.blog-main {
+	flex: 1;
+	min-width: 0;
+}
+.cat-panel {
+	display: none;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.cat-panel.active {
+	display: block;
+}
+.cat-panel li {
+	padding: 11px 2px;
+	border-bottom: 1px solid #eee;
+}
+.cat-panel a {
+	color: #2a7ae2;
+	text-decoration: none;
+	font-size: 16px;
+}
+.cat-panel a:hover {
+	text-decoration: underline;
+}
+.cat-panel .date {
+	color: #828282;
+	font-size: 13px;
+	margin-left: 8px;
+}
+@media (max-width: 600px) {
+	.blog-layout {
+		flex-direction: column;
+		gap: 16px;
+	}
+	.blog-side {
+		position: static;
+		flex: none;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+}
 
-{% endfor %}
+</style>
+
+<div class="blog-layout">
+	<aside class="blog-side">
+		{% for category in site.categories %}
+		<button class="cat-btn" data-cat="{{ category | first }}">{{ category | first }}<span class="count">{{ category | last | size }}</span></button>
+		{% endfor %}
+	</aside>
+	<div class="blog-main">
+		{% for category in site.categories %}
+		<ul class="cat-panel" id="cat-{{ category | first }}">
+			{% for post in category | last %}
+			<li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a><span class="date">{{ post.date | date_to_long_string }}</span></li>
+			{% endfor %}
+		</ul>
+		{% endfor %}
+	</div>
+</div>
+
+<script>
+(function () {
+	var btns = document.querySelectorAll('.cat-btn');
+	var panels = document.querySelectorAll('.cat-panel');
+	function show(cat) {
+		btns.forEach(function (b) { b.classList.toggle('active', b.dataset.cat === cat); });
+		panels.forEach(function (p) { p.classList.toggle('active', p.id === 'cat-' + cat); });
+	}
+	btns.forEach(function (b) {
+		b.addEventListener('click', function () { show(b.dataset.cat); });
+	});
+	if (btns.length) show(btns[0].dataset.cat);
+})();
+</script>

@@ -4,7 +4,7 @@ layout: default
 
 <style>
 
-/* 全屏晚霞背景：fixed 伪元素铺满视口，移动端兼容性好 */
+/* 全屏晚霞背景：fixed 伪元素铺满视口，底部对齐保留山峰 */
 body::before {
 	content: "";
 	position: fixed;
@@ -16,46 +16,66 @@ body::before {
 	background: url(/img/晚霞2.JPG) center bottom / cover no-repeat;
 }
 
-/* 撑满一屏，页脚沉底 */
 body {
 	margin: 0;
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 	position: relative;
+	cursor: pointer;
 }
+
+/* 首页隐藏导航与页脚 */
+body > div.wrapper:first-of-type,
 foot {
-	margin-top: auto;
+	display: none;
 }
 
-/* 背景图上的文字改白色加阴影，保证可读性 */
-.link {
+/* 居中展示千字文 */
+body > div.wrapper:last-of-type {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+.qzw {
+	height: min(70vh, 729px);
+	width: auto;
+	filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6));
+}
+.qzw-caption {
+	margin-top: 18px;
 	color: #fff;
+	opacity: .85;
+	font-size: 13px;
+	letter-spacing: 2px;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
 }
-.link:hover {
-	background-color: rgba(255, 255, 255, .25);
-}
-.site-footer {
-	color: #fff;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
-	border-top: none;
-}
-.site-footer .link {
-	color: #fff;
-}
-
-/* 导航移到山峰上方一点 */
-body > div.wrapper:first-of-type {
+.qzw-hint {
 	position: absolute;
+	bottom: 3.5%;
 	left: 0;
 	right: 0;
-	bottom: 24%;
-}
-@media (orientation: portrait) {
-	body > div.wrapper:first-of-type {
-		bottom: 19%;
-	}
+	text-align: center;
+	color: #fff;
+	opacity: .65;
+	font-size: 12px;
+	letter-spacing: 1px;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
 }
 
 </style>
+
+<img class="qzw" src="/img/qianziwen.png" alt="赵孟頫行书千字文：天地玄黄 宇宙洪荒 日月盈昃 辰宿列张">
+<div class="qzw-caption">赵孟頫 · 行书千字文</div>
+<div class="qzw-hint">点击任意处 · 进入博客</div>
+
+<script>
+document.body.addEventListener('click', function () {
+	location.href = '/blog/';
+});
+</script>
