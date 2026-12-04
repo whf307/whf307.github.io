@@ -47,32 +47,15 @@ body > div.wrapper:last-of-type {
 	width: auto;
 	filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6));
 }
-.qzw-caption {
-	margin-top: 18px;
-	color: #fff;
-	opacity: .85;
-	font-size: 13px;
-	letter-spacing: 2px;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+@media (max-width: 600px) {
+	.qzw {
+		height: auto;
+		width: min(88vw, 360px);
+	}
 }
-.qzw-hint {
-	position: absolute;
-	bottom: 3.5%;
-	left: 0;
-	right: 0;
-	text-align: center;
-	color: #fff;
-	opacity: .65;
-	font-size: 12px;
-	letter-spacing: 1px;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
-}
-
 </style>
 
-<img class="qzw" src="/img/qianziwen.png" alt="赵孟頫行书千字文：天地玄黄 宇宙洪荒 日月盈昃 辰宿列张">
-<div class="qzw-caption">赵孟頫 · 行书千字文</div>
-<div class="qzw-hint">点击任意处 · 进入博客</div>
+<img class="qzw" src="/img/qianziwen.webp" alt="赵孟頫行书千字文">
 
 <script>
 document.body.addEventListener('click', function () {
