@@ -98,8 +98,10 @@ permalink: /blog/
 	</aside>
 	<div class="blog-main">
 		{% for category in site.categories %}
-		<ul class="cat-panel" id="cat-{{ category | first }}">
-			{% for post in category | last %}
+		{% assign cat = category | first %}
+		{% assign posts = category | last %}
+		<ul class="cat-panel" id="cat-{{ cat }}">
+			{% for post in posts %}
 			<li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a><span class="date">{{ post.date | date_to_long_string }}</span></li>
 			{% endfor %}
 		</ul>
