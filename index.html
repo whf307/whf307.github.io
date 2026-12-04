@@ -22,6 +22,7 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
+	position: relative;
 }
 foot {
 	margin-top: auto;
@@ -38,10 +39,23 @@ foot {
 .site-footer {
 	color: #fff;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
-	border-top: 1px solid rgba(255, 255, 255, .35);
+	border-top: none;
 }
 .site-footer .link {
 	color: #fff;
+}
+
+/* 导航移到山峰上方一点 */
+body > div.wrapper:first-of-type {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 24%;
+}
+@media (orientation: portrait) {
+	body > div.wrapper:first-of-type {
+		bottom: 19%;
+	}
 }
 
 </style>
