@@ -42,22 +42,38 @@ body > div.wrapper:last-of-type {
 	margin: 0;
 	padding: 0;
 }
+/* 手卷横排：每列四字，窄屏横向展卷（从右端起读） */
+.qzw-scroll {
+	max-width: 100vw;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.qzw-scroll::-webkit-scrollbar {
+	display: none;
+}
 .qzw {
-	height: min(70vh, 729px);
-	width: auto;
+	display: block;
+	max-width: none;
+	width: min(81.4vw, 1040px);
+	height: auto;
 	filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6));
 }
 @media (max-width: 600px) {
 	.qzw {
-		height: auto;
-		width: min(88vw, 360px);
+		width: 931px;
+		height: 200px;
 	}
 }
 </style>
 
-<img class="qzw" src="/img/qianziwen.svg" alt="赵孟頫行书千字文">
+<div class="qzw-scroll"><img class="qzw" src="/img/qianziwen.svg" alt="赵孟頫行书千字文"></div>
 
 <script>
+var sc = document.querySelector('.qzw-scroll');
+var im = document.querySelector('.qzw');
+function startRight() { sc.scrollLeft = sc.scrollWidth; }
+if (im.complete) { startRight(); } else { im.addEventListener('load', startRight); }
 document.body.addEventListener('click', function () {
 	location.href = '/blog/';
 });
