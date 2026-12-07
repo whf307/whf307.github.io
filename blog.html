@@ -164,64 +164,80 @@ permalink: /blog/
 
 </style>
 
+{% assign allowed = "pg,life" | split: "," %}
 <div class="blog-layout">
 	<aside class="blog-side">
 		{% for category in site.categories %}
-		<button class="cat-btn" data-cat="{{ category | first }}">{{ category | first }}<span class="count">{{ category | last | size }}</span></button>
+		{% assign cat = category | first %}
+		{% if allowed contains cat %}
+		<button class="cat-btn" data-cat="{{ cat }}">{{ cat }}<span class="count">({{ category | last | size }})</span></button>
+		{% endif %}
 		{% endfor %}
 	</aside>
 	<div class="blog-main">
 		{% for category in site.categories %}
 		{% assign cat = category | first %}
+		{% if allowed contains cat %}
 		{% assign posts = category | last %}
 		<ul class="cat-panel" id="cat-{{ cat }}">
 			{% for post in posts %}
 			<li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span></li>
 			{% endfor %}
 		</ul>
-		{% endfor %}
-		{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-		{% assign years = years | sort: "name" | reverse %}
-		{% for y in years %}
-		<ul class="cat-panel" id="year-{{ y.name }}">
-			{% for post in y.items %}
-			<li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span></li>
-			{% endfor %}
-		</ul>
+		{% endif %}
 		{% endfor %}
 	</div>
-	<aside class="blog-years">
-		{% for y in years %}
-		<button class="year-btn" data-year="{{ y.name }}">{{ y.name }}<span class="count">{{ y.items | size }}</span></button>
-		{% endfor %}
-	</aside>
+	<aside class="blog-years"></aside>
 </div>
 
 <script>
 (function () {
-	var btns = document.querySelectorAll('.cat-btn');
-	var ybtns = document.querySelectorAll('.year-btn');
-	var panels = document.querySelectorAll('.cat-panel');
-	function clear() {
-		btns.forEach(function (b) { b.classList.remove('active'); });
-		ybtns.forEach(function (b) { b.classList.remove('active'); });
-		panels.forEach(function (p) { p.classList.remove('active'); });
+	var btns = [].slice.call(document.querySelectorAll('.cat-btn'));
+	var panels = [].slice.call(document.querySelectorAll('.cat-panel'));
+	var yearsBox = document.querySelector('.blog-years');
+	var curCat = null, curYear = null;
+	function rows() {
+		return [].slice.call(document.getElementById('cat-' + curCat).querySelectorAll('li'));
+	}
+	/* 年份统计跟随当前分类：从该分类列表的日期聚合 */
+	function refreshYears() {
+		var counts = {};
+		rows().forEach(function (li) {
+			var y = li.querySelector('.date').textContent.slice(0, 4);
+			counts[y] = (counts[y] || 0) + 1;
+		});
+		yearsBox.innerHTML = '';
+		Object.keys(counts).sort().reverse().forEach(function (y) {
+			var b = document.createElement('button');
+			b.className = 'year-btn';
+			b.dataset.year = y;
+			b.innerHTML = y + '<span class="count">(' + counts[y] + ')</span>';
+			b.addEventListener('click', function () {
+				curYear = (curYear === y ? null : y);
+				applyYear();
+			});
+			yearsBox.appendChild(b);
+		});
+	}
+	function applyYear() {
+		rows().forEach(function (li) {
+			var y = li.querySelector('.date').textContent.slice(0, 4);
+			li.style.display = (!curYear || y === curYear) ? '' : 'none';
+		});
+		[].slice.call(yearsBox.children).forEach(function (b) {
+			b.classList.toggle('active', b.dataset.year === curYear);
+		});
 	}
 	function show(cat) {
-		clear();
+		curCat = cat;
+		curYear = null;
 		btns.forEach(function (b) { b.classList.toggle('active', b.dataset.cat === cat); });
 		panels.forEach(function (p) { p.classList.toggle('active', p.id === 'cat-' + cat); });
-	}
-	function showYear(year) {
-		clear();
-		ybtns.forEach(function (b) { b.classList.toggle('active', b.dataset.year === year); });
-		panels.forEach(function (p) { p.classList.toggle('active', p.id === 'year-' + year); });
+		refreshYears();
+		applyYear();
 	}
 	btns.forEach(function (b) {
 		b.addEventListener('click', function () { show(b.dataset.cat); });
-	});
-	ybtns.forEach(function (b) {
-		b.addEventListener('click', function () { showYear(b.dataset.year); });
 	});
 	if (btns.length) show(btns[0].dataset.cat);
 })();
