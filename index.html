@@ -31,16 +31,16 @@ foot {
 	display: none;
 }
 
-/* 居中展示千字文 */
+/* slogan 落在山脊上方一点，不遮晚霞云带 */
 body > div.wrapper:last-of-type {
 	flex: 1;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
+	justify-content: flex-end;
 	max-width: none;
 	margin: 0;
-	padding: 0;
+	padding: 0 0 24vh;
 }
 /* 自托管子集字体：Patrick Hand（OFL，Claire Hand 的圆润手写近似），仅含 slogan 字形 5KB */
 @font-face {
@@ -53,7 +53,7 @@ body > div.wrapper:last-of-type {
 /* 居中 slogan：单行、手写体、米白 */
 .slogan {
 	text-align: center;
-	color: #ece5d4;
+	color: #d6cdb8;
 	font-family: 'Slogan Hand', cursive;
 	font-size: min(5vw, 64px);
 	line-height: 1.6;
