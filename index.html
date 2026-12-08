@@ -42,34 +42,34 @@ body > div.wrapper:last-of-type {
 	margin: 0;
 	padding: 0;
 }
-/* 居中 slogan：衬线斜体、米白、三行断句 */
+/* 自托管子集字体：Cormorant SemiBold Italic，仅含 slogan 字形 5KB */
+@font-face {
+	font-family: 'Cormorant Slogan';
+	src: url(/css/cormorant-slogan.woff2) format('woff2');
+	font-weight: 600;
+	font-style: italic;
+	font-display: swap;
+}
+/* 居中 slogan：单行、衬线斜体、米白 */
 .slogan {
-	max-width: min(88vw, 760px);
 	text-align: center;
 	color: #ece5d4;
-	font-family: Georgia, 'Times New Roman', serif;
+	font-family: 'Cormorant Slogan', Georgia, serif;
 	font-style: italic;
-	font-size: clamp(24px, 4.2vw, 42px);
+	font-weight: 600;
+	font-size: min(5vw, 64px);
 	line-height: 1.6;
 	letter-spacing: .5px;
 	text-shadow: 0 2px 6px rgba(0, 0, 0, .55);
 }
 .slogan p {
 	margin: 0;
-}
-.slogan-by {
-	margin-top: 30px;
-	font-family: 'Noto Sans', sans-serif;
-	font-style: normal;
-	font-size: 13px;
-	letter-spacing: 3px;
-	opacity: .75;
+	white-space: nowrap;
 }
 </style>
 
 <div class="slogan">
-	<p>I told myself,<br>I&rsquo;m not a victim,<br>I&rsquo;m a survivor!</p>
-	<div class="slogan-by">&mdash; CHARLIE MUNGER</div>
+	<p>I told myself, I&rsquo;m not a victim, I&rsquo;m a survivor!</p>
 </div>
 
 <script>
