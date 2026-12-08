@@ -42,24 +42,21 @@ body > div.wrapper:last-of-type {
 	margin: 0;
 	padding: 0;
 }
-/* 自托管子集字体：Cormorant SemiBold Italic，仅含 slogan 字形 5KB */
+/* 自托管子集字体：Patrick Hand（OFL，Claire Hand 的圆润手写近似），仅含 slogan 字形 5KB */
 @font-face {
-	font-family: 'Cormorant Slogan';
-	src: url(/css/cormorant-slogan.woff2) format('woff2');
-	font-weight: 600;
-	font-style: italic;
+	font-family: 'Slogan Hand';
+	src: url(/css/patrick-hand-slogan.woff2) format('woff2');
+	font-weight: 400;
+	font-style: normal;
 	font-display: swap;
 }
-/* 居中 slogan：单行、衬线斜体、米白 */
+/* 居中 slogan：单行、手写体、米白 */
 .slogan {
 	text-align: center;
 	color: #ece5d4;
-	font-family: 'Cormorant Slogan', Georgia, serif;
-	font-style: italic;
-	font-weight: 600;
+	font-family: 'Slogan Hand', cursive;
 	font-size: min(5vw, 64px);
 	line-height: 1.6;
-	letter-spacing: .5px;
 	text-shadow: 0 2px 6px rgba(0, 0, 0, .55);
 }
 .slogan p {
